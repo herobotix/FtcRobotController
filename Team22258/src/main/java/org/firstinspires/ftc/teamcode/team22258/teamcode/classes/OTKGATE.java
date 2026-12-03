@@ -11,7 +11,7 @@ public class OTKGATE {
   
   // Definitions
     private Servo GateServo;
-    public enum GatePosition {
+    public enum GatePosition                                                    {
       OPEN,
       CLOSED
     }
@@ -21,15 +21,6 @@ public class OTKGATE {
     public void         Init            ( HardwareMap hardwareMap             ) {
       // Initialize Gate Servo
         GateServo = hardwareMap.get( Servo .class,"GateServo");
-        
-    }
-    public void         doTelemetry     ( TelemetryManager panelsTelemetry    ) {
-      // Preform Telemetry for Otkgate
-        panelsTelemetry.debug("Outtake Gate:", (
-          (getGatePosition() == GatePosition.OPEN )? ("Open"):
-            ("Closed"))
-        );
-        panelsTelemetry.addLine("");
         
     }
     public void         setGatePosition ( GatePosition inputtedState          ) {
@@ -43,6 +34,15 @@ public class OTKGATE {
     public GatePosition getGatePosition (                                     ) {
       // Get Intake Motor Power
         return gatePosition;
+        
+    }
+    public void         doTelemetry     ( TelemetryManager panelsTelemetry    ) {
+      // Preform Telemetry for Otkgate
+        panelsTelemetry.debug("Outtake Gate:", (
+          (getGatePosition() == GatePosition.OPEN )? ("Open"):
+            ("Closed"))
+        );
+        panelsTelemetry.addLine("");
         
     }
     

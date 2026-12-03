@@ -20,7 +20,7 @@ public class INTAKE {
         IntakeMotor.setDirection( DcMotor.Direction .FORWARD );
         
     }
-    public void   Run                 ( double power                     )  {
+    public void   setIntakeMotorPower ( double power                     )  {
       // Set Intake Motor Power
         ItkMP = power;
         IntakeMotor.setPower( power );
@@ -34,8 +34,8 @@ public class INTAKE {
     public void   doTelemetry         ( TelemetryManager panelsTelemetry )  {
       // Preform Telemetry for Intake
         panelsTelemetry.debug(
-          ( "Intake Power |" ),
-          ( ItkMP )
+          ( "Intake Power |"      ),
+          ( getIntakeMotorPower() )
         );
         panelsTelemetry.addLine("");
         

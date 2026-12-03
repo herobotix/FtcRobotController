@@ -12,7 +12,7 @@ public class DRIVE {
   // Definitions
     private DcMotor FLMotor , FRMotor , BLMotor , BRMotor ;
     private double  FLMP    , FRMP    , BLMP    , BRMP    ;
-    public  double  powHead , powSide , powTurn ;
+    private double  powHead , powSide , powTurn ;
     public  boolean fieldCentric = false;
     
   // Functions

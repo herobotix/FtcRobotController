@@ -37,18 +37,18 @@ public class RIMU {
         robotYawRadians = rIMU.getRobotYawPitchRollAngles().getYaw( AngleUnit .RADIANS );
         
     }
-    public void   doTelemetry   (TelemetryManager panelsTelemetry)  {
-      // Preform Telemetry for IMU Code
-        panelsTelemetry.debug("Current Robot Yaw",  robotYawRadians / (2*Math.PI) );
-        
+    public void   resetYaw      (                                )  {
+      // Reset Robot Yaw Value
+        rIMU.resetYaw();
     }
     public double getYawRadians (                                )  {
       // Get Robot Rotation Value
         return robotYawRadians = rIMU.getRobotYawPitchRollAngles().getYaw(AngleUnit .RADIANS );
     }
-    public void   resetYaw      (                                )  {
-      // Reset Robot Yaw Value
-        rIMU.resetYaw();
+    public void   doTelemetry   (TelemetryManager panelsTelemetry)  {
+      // Preform Telemetry for IMU Code
+        panelsTelemetry.debug("Current Robot Yaw",  robotYawRadians / (2*Math.PI) );
+        
     }
     
 }
