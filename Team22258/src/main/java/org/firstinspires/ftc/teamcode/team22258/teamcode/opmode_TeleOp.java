@@ -36,7 +36,8 @@ public class opmode_TeleOp extends OPMODECORE {
           doTelemetry();
           LoopEnd();
         }
-  }
+        
+    }
     private   void OnStop      () {
       //Run On STOP
       

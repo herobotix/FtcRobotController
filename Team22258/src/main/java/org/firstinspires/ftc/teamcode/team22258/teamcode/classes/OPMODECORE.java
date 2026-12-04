@@ -27,14 +27,14 @@ public class OPMODECORE extends LinearOpMode {
       //Begin
       
       // Init & Wait
-        OnInit();
+        Init        ();
         waitForStart();
-        RUN();
+        RUN         ();
         
     }
     
   // Main Functions
-    protected void OnInit      (                                                ) {
+    protected void Init(                                                ) {
       // Initialization Code
       
       // Telemetry
@@ -51,10 +51,10 @@ public class OPMODECORE extends LinearOpMode {
         rIMU      .Init( hardwareMap );
         Drive     = new DRIVE()       ;
         Drive     .Init( hardwareMap );
-        Intake     = new INTAKE()     ;
+        Intake    = new INTAKE()      ;
         Intake    .Init( hardwareMap );
-        Gate = new OTKGATE()    ;
-        Gate.Init( hardwareMap );
+        Gate      = new OTKGATE()     ;
+        Gate      .Init( hardwareMap );
         Flywheel  = new OTKFLYWHEEL() ;
         Flywheel  .Init( hardwareMap );
       /*Limelight = new  LIMELIGHT()  ;
