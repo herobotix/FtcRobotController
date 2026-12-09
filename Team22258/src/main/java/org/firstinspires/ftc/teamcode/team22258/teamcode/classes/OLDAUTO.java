@@ -2,27 +2,27 @@ package org.firstinspires.ftc.teamcode.team22258.teamcode.classes;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.geometry.BezierCurve;
-import com.pedropathing.geometry.BezierLine;
-import com.pedropathing.geometry.Pose;
-import com.pedropathing.paths.PathChain;
-import com.pedropathing.util.Timer;
+//import com.pedropathing.geometry.BezierCurve;
+//import com.pedropathing.geometry.BezierLine;
+//import com.pedropathing.geometry.Pose;
+//import com.pedropathing.paths.PathChain;
+//import com.pedropathing.util.Timer;
+
+//import java.util.Objects;
 
 import org.firstinspires.ftc.teamcode.team22258.pedroPathing.Constants;
 
-import java.util.Objects;
-
 @Configurable
-abstract public class AUTO extends OPMODECORE {
+abstract public class OLDAUTO extends OPMODECORE {
   //Autonomous Code
   
   // Alliance Definition
     protected boolean isRedAlliance;
-  
+    
   // Path Definitions
-    public static double FireAngleDegreesBlue = 297;
-    public static double FireAngleDegreesRed  = 240;
-    public static class Paths                                          {
+  /*public static double FireAngleDegreesBlue = 297;
+    public static double FireAngleDegreesRed  = 240;*/
+  /*public static class Paths                                          {
       
       public PathChain SETUP;
       public PathChain OUTTAKE0;
@@ -264,7 +264,7 @@ abstract public class AUTO extends OPMODECORE {
           )
           .build();
       }
-    }
+    }*/
     private enum PathType                                              {
       SETUP,
       ALIGN,
@@ -302,10 +302,10 @@ abstract public class AUTO extends OPMODECORE {
       }
       
     }
-    private Paths paths;
+  /*private Paths paths;*/
     private PathState pathState;
-    private Timer pathTimer;
-    private byte fireNum = 0;
+  /*private Timer pathTimer;*/
+  /*private byte fireNum = 0;*/
     
   // Follower Definition
     public  Follower follower;
@@ -319,19 +319,19 @@ abstract public class AUTO extends OPMODECORE {
         
       // Init Follower
         follower = Constants.createFollower(hardwareMap);
-        follower.setStartingPose(new Pose(
+      /*follower.setStartingPose(new Pose(
           flipXValue(isRedAlliance,56.500),
           8.500,
           Math.toRadians(flipXDegrees(isRedAlliance,180))
-        ));
+        ));*/
         
       // Build Paths
-        paths = new AUTO.Paths(follower, isRedAlliance);
+      /*paths = new OLDAUTO.Paths(follower, isRedAlliance);*/
         pathState = PathState.SETUP ;
         
       // Timer
-        pathTimer = new Timer();
-        pathTimer .resetTimer();
+      /*pathTimer = new Timer();
+        pathTimer .resetTimer();*/
         
     }
     protected    void RUN                       (                           ) {
@@ -343,158 +343,158 @@ abstract public class AUTO extends OPMODECORE {
         
     }
     public       void doTelemetry               (                           ) {
-    //Telemetry Code
+      //Telemetry Code
+      
+      // Log values to Panels and Driver Station
+        super          .doTelemetry();
+        panelsTelemetry.debug("Path State", pathState);
+      /*panelsTelemetry.debug("X", follower.getPose() .getX() );
+        panelsTelemetry.debug("Y", follower.getPose() .getY() );
+        panelsTelemetry.debug("Heading", follower.getPose() .getHeading() );
+        panelsTelemetry.debug("Fire #", fireNum);
+        panelsTelemetry.debug("Timer", pathTimer .getElapsedTimeSeconds() );*/
+        panelsTelemetry.update(telemetry);
+    }
     
-    // Log values to Panels and Driver Station
-    super          .doTelemetry();
-    panelsTelemetry.debug("Path State", pathState);
-    panelsTelemetry.debug("X", follower.getPose() .getX() );
-    panelsTelemetry.debug("Y", follower.getPose() .getY() );
-    panelsTelemetry.debug("Heading", follower.getPose() .getHeading() );
-    panelsTelemetry.debug("Fire #", fireNum);
-    panelsTelemetry.debug("Timer", pathTimer .getElapsedTimeSeconds() );
-    panelsTelemetry.update(telemetry);
-  }
-  
   // Secondary Functions
-  private        void      autonomousPathUpdate (                           ) {
-    follower.update();
-    switch (pathState.getType()) {
-      case SETUP:                           {
-        //Setup Code
-        
-        // Path Control
-        follower.followPath(getPath(), true);
-        nextPathState();
-        
-      } break;
-      case OUTTAKE: if (!follower.isBusy()) {
-        //Prep For Firing
-        
-        // Activate Flywheel
-        Flywheel.setFlywheelState(OTKFLYWHEEL.FlywheelState.MAX);
-        
-        // Path Control
-        follower.followPath(getPath(), true);
-        nextPathState();
-        
-      } break;
-      case FIRE:    if (!follower.isBusy()) {
-        //Firing Code
-        
-        doFiring();
-      } break;
-      case ALIGN:                           {
-        //Align Code
-        
-        // Close gate and stop both Flywheel and Intake
-        Gate.setGatePosition(OTKGATE.GatePosition.CLOSED);
-        Flywheel.setFlywheelState(OTKFLYWHEEL.FlywheelState.OFF);
-        Intake.setIntakeMotorPower(0.);
-        
-        // Path Control
-        follower.followPath(getPath(),true);
-        nextPathState();
-        
-      } break;
-      case INTAKE:  if (!follower.isBusy()) {
-        //Intake Code
-        
-        // Activate Intake
-        Intake.setIntakeMotorPower(1.);
-        
-        // Path Control
-        follower.followPath(getPath(),true);
-        nextPathState();
-        
-      } break;
-      case END:                             {
-        //End Code
-        break;
-      }
-    }
-  }
-  private        PathChain getPath              (                           ) {
-    switch (pathState) {
-      case SETUP:     return paths .SETUP     ;
-      case OUTTAKE0:  return paths .OUTTAKE0  ;
-      case ALIGN1:    return paths .ALIGN1    ;
-      case INTAKE1:   return paths .INTAKE1   ;
-      case OUTTAKE1:  return paths .OUTTAKE1  ;
-      case ALIGN2:    return paths .ALIGN2    ;
-      case INTAKE2:   return paths .INTAKE2   ;
-      case OUTTAKE2:  return paths .OUTTAKE2  ;
-      case ALIGN3:    return paths .ALIGN3    ;
-      case INTAKE3:   return paths .INTAKE3   ;
-      case OUTTAKE3:  return paths .OUTTAKE3  ;
-      case ALIGN4:    return paths .ALIGN4    ;
-    }
-    return null;
-  }
-  private        void      doFiring             (                           ) {
-    if (pathTimer.getElapsedTimeSeconds() > .4) {
-      if (
-        (fireNum == 0) ||
-          (fireNum == 2) ||
-          (fireNum == 4)
-      ) {
-        Gate.setGatePosition(OTKGATE.GatePosition.OPEN);
-        Intake.setIntakeMotorPower(1.);
-        fireNum++;
-      }
-      if (
-        (pathTimer.getElapsedTimeSeconds() > .8) &&
-          (
-            (fireNum == 1) ||
-              (fireNum == 3) ||
-              (fireNum == 5)
-          )
-      ) {
-        pathTimer.resetTimer();
-        Gate.setGatePosition(OTKGATE.GatePosition.CLOSED);
-        Intake.setIntakeMotorPower(0.);
-        fireNum++;
-        if (fireNum == 6) {
-          nextPathState();
-          fireNum = 0;
+    private        void      autonomousPathUpdate (                           ) {
+      follower.update();
+      switch (pathState.getType()) {
+        case SETUP:                           {
+          //Setup Code
+          
+          // Path Control
+          /*follower.followPath(getPath(), true);*/
+            nextPathState();
+            
+        } break;
+        case OUTTAKE: if (!follower.isBusy()) {
+          //Prep For Firing
+          
+          // Activate Flywheel
+            Flywheel.setFlywheelState(OTKFLYWHEEL.FlywheelState.MAX);
+            
+          // Path Control
+          /*follower.followPath(getPath(), true);*/
+            nextPathState();
+            
+        } break;
+      /*case FIRE:    if (!follower.isBusy()) {
+          //Firing Code
+          
+          doFiring();
+        } break;*/
+        case ALIGN:                           {
+          //Align Code
+          
+          // Close gate and stop both Flywheel and Intake
+            Gate.setGatePosition(OTKGATE.GatePosition.CLOSED);
+            Flywheel.setFlywheelState(OTKFLYWHEEL.FlywheelState.OFF);
+            Intake.setIntakeMotorPower(0.);
+            
+          // Path Control
+          /*follower.followPath(getPath(),true);*/
+            nextPathState();
+            
+        } break;
+        case INTAKE:  if (!follower.isBusy()) {
+          //Intake Code
+          
+          // Activate Intake
+            Intake.setIntakeMotorPower(1.);
+            
+          // Path Control
+          /*follower.followPath(getPath(),true);*/
+            nextPathState();
+            
+        } break;
+        case END:                             {
+          //End Code
+          break;
         }
       }
     }
-  }
-  
+  /*private        PathChain getPath              (                           ) {
+      switch (pathState) {
+        case SETUP:     return paths .SETUP     ;
+        case OUTTAKE0:  return paths .OUTTAKE0  ;
+        case ALIGN1:    return paths .ALIGN1    ;
+        case INTAKE1:   return paths .INTAKE1   ;
+        case OUTTAKE1:  return paths .OUTTAKE1  ;
+        case ALIGN2:    return paths .ALIGN2    ;
+        case INTAKE2:   return paths .INTAKE2   ;
+        case OUTTAKE2:  return paths .OUTTAKE2  ;
+        case ALIGN3:    return paths .ALIGN3    ;
+        case INTAKE3:   return paths .INTAKE3   ;
+        case OUTTAKE3:  return paths .OUTTAKE3  ;
+        case ALIGN4:    return paths .ALIGN4    ;
+      }
+      return null;
+    }*/
+  /*private        void      doFiring             (                           ) {
+      if (pathTimer.getElapsedTimeSeconds() > .4) {
+        if (
+          (fireNum == 0) ||
+            (fireNum == 2) ||
+            (fireNum == 4)
+        ) {
+          Gate.setGatePosition(OTKGATE.GatePosition.OPEN);
+          Intake.setIntakeMotorPower(1.);
+          fireNum++;
+        }
+        if (
+          (pathTimer.getElapsedTimeSeconds() > .8) &&
+            (
+              (fireNum == 1) ||
+                (fireNum == 3) ||
+                (fireNum == 5)
+            )
+        ) {
+          pathTimer.resetTimer();
+          Gate.setGatePosition(OTKGATE.GatePosition.CLOSED);
+          Intake.setIntakeMotorPower(0.);
+          fireNum++;
+          if (fireNum == 6) {
+            nextPathState();
+            fireNum = 0;
+          }
+        }
+      }
+    }*/
+    
   // Variable Functions
   private void nextPathState                    (                           ) {
-    if (Objects .requireNonNull(pathState) != PathState.END ) {
-      pathTimer .resetTimer();
-    }
-    switch (pathState)                                        {
-      case SETUP    : pathState = PathState.OUTTAKE0 ; break ;
-      case OUTTAKE0 : pathState = PathState.FIRE0    ; break ;
-      case FIRE0    : pathState = PathState.ALIGN1   ; break ;
-      case ALIGN1   : pathState = PathState.INTAKE1  ; break ;
-      case INTAKE1  : pathState = PathState.OUTTAKE1 ; break ;
-      case OUTTAKE1 : pathState = PathState.FIRE1    ; break ;
-      case FIRE1    : pathState = PathState.ALIGN2   ; break ;
-      case ALIGN2   : pathState = PathState.INTAKE2  ; break ;
-      case INTAKE2  : pathState = PathState.OUTTAKE2 ; break ;
-      case OUTTAKE2 : pathState = PathState.FIRE2    ; break ;
-      case FIRE2    : pathState = PathState.ALIGN3   ; break ;
-      case ALIGN3   : pathState = PathState.INTAKE3  ; break ;
-      case INTAKE3  : pathState = PathState.OUTTAKE3 ; break ;
-      case OUTTAKE3 : pathState = PathState.FIRE3    ; break ;
-      case FIRE3    : pathState = PathState.ALIGN4   ; break ;
-      case ALIGN4   : pathState = PathState.END      ; break ;
-    }
+    /*if (Objects .requireNonNull(pathState) != PathState.END ) {
+        pathTimer .resetTimer();
+      }*/
+      switch (pathState)                                        {
+        case SETUP    : pathState = PathState.OUTTAKE0 ; break ;
+        case OUTTAKE0 : pathState = PathState.FIRE0    ; break ;
+        case FIRE0    : pathState = PathState.ALIGN1   ; break ;
+        case ALIGN1   : pathState = PathState.INTAKE1  ; break ;
+        case INTAKE1  : pathState = PathState.OUTTAKE1 ; break ;
+        case OUTTAKE1 : pathState = PathState.FIRE1    ; break ;
+        case FIRE1    : pathState = PathState.ALIGN2   ; break ;
+        case ALIGN2   : pathState = PathState.INTAKE2  ; break ;
+        case INTAKE2  : pathState = PathState.OUTTAKE2 ; break ;
+        case OUTTAKE2 : pathState = PathState.FIRE2    ; break ;
+        case FIRE2    : pathState = PathState.ALIGN3   ; break ;
+        case ALIGN3   : pathState = PathState.INTAKE3  ; break ;
+        case INTAKE3  : pathState = PathState.OUTTAKE3 ; break ;
+        case OUTTAKE3 : pathState = PathState.FIRE3    ; break ;
+        case FIRE3    : pathState = PathState.ALIGN4   ; break ;
+        case ALIGN4   : pathState = PathState.END      ; break ;
+      }
   }
   
   // Other Functions
-  private static double flipXValue              ( boolean flipped, double x ) {
-    return flipped? (72 - x) : x;
+  /*private static double flipXValue              ( boolean flipped, double x ) {
+      return flipped? (72 - x) : x;
+      
+    }
+    private static double flipXDegrees            ( boolean flipped, double x ) {
+      return flipped? (180 - x) : x;
+      
+    }*/
     
-  }
-  private static double flipXDegrees            ( boolean flipped, double x ) {
-    return flipped? (180 - x) : x;
-    
-  }
-  
 }
