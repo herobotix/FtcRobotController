@@ -318,7 +318,7 @@ abstract public class OLDAUTO extends OPMODECORE {
         super.Init();
         
       // Init Follower
-        follower = Constants.createFollower(hardwareMap);
+      /*follower = Constants.createFollower(hardwareMap);*/
       /*follower.setStartingPose(new Pose(
           flipXValue(isRedAlliance,56.500),
           8.500,

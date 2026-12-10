@@ -61,7 +61,13 @@ public class OPMODECORE extends LinearOpMode {
         Limelight .Init( hardwareMap );*/
         
     }
-    protected void RUN         (                                                ) {   }
+    protected void RUN         (                                                ) {
+      //Looped Code
+        while (opModeIsActive()) {
+          doTelemetry();
+        }
+        
+    }
     protected void doTelemetry (                                                ) {
       // Preform Telemetry
       
