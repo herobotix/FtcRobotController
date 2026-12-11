@@ -1,10 +1,12 @@
 package org.firstinspires.ftc.teamcode.team22258.teamcode.classes;
 
-import com.bylazar.configurables.annotations.Configurable;
-import com.bylazar.telemetry.PanelsTelemetry;
-import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+// Panels
+  import com.bylazar.configurables.annotations.Configurable;
+  import com.bylazar.telemetry.PanelsTelemetry;
+  import com.bylazar.telemetry.TelemetryManager;
+  
 @Configurable
 public class OPMODECORE extends LinearOpMode {
   // Opmode Core
@@ -20,7 +22,7 @@ public class OPMODECORE extends LinearOpMode {
     protected OTKGATE          Gate            ;
     protected OTKFLYWHEEL      Flywheel        ;
   /*protected LIMELIGHT        Limelight       ;*/
-    
+  
   // Run Function
     @Override
     public void runOpMode      (                                                ) {

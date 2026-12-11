@@ -69,8 +69,8 @@ public class opmode_TeleOp extends OPMODECORE {
       // Gate
         if ( gamepad2 .rightBumperWasPressed() ) {
           switch ( Gate.getGatePosition() ) {
-            case OPEN   : Gate.setGatePosition( OTKGATE.GatePosition .CLOSED ); break;
-            case CLOSED : Gate.setGatePosition( OTKGATE.GatePosition .OPEN   ); break;
+            case OPENED : Gate.setGatePosition( OTKGATE.GatePosition .CLOSED ); break;
+            case CLOSED : Gate.setGatePosition( OTKGATE.GatePosition .OPENED ); break;
           }
         }
         

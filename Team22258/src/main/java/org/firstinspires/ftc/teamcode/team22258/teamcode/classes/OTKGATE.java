@@ -12,7 +12,7 @@ public class OTKGATE {
   // Definitions
     private Servo GateServo;
     public enum GatePosition                                                    {
-      OPEN,
+      OPENED,
       CLOSED
     }
     GatePosition gatePosition = GatePosition .CLOSED;
@@ -27,7 +27,7 @@ public class OTKGATE {
       // Set the State of the Outtake Gate
         gatePosition = inputtedState;
         GateServo.setPosition(
-          (inputtedState == GatePosition.OPEN )?1:0
+          (inputtedState == GatePosition.OPENED)?1:0
         );
         
     }
@@ -39,7 +39,7 @@ public class OTKGATE {
     public void         doTelemetry     ( TelemetryManager panelsTelemetry    ) {
       // Preform Telemetry for Otkgate
         panelsTelemetry.debug("Outtake Gate:", (
-          (getGatePosition() == GatePosition.OPEN )? ("Open"):
+          (getGatePosition() == GatePosition.OPENED)? ("Open"):
             ("Closed"))
         );
         panelsTelemetry.addLine("");

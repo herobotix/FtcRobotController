@@ -22,15 +22,15 @@ public class opmode_Auto_Firing extends OPMODECORE {
   // Functions
     protected void RUN  (                                                ) {
       // Run Opmode
-        Flywheel   .setFlywheelState   ( OTKFLYWHEEL.FlywheelState .MIN  );
-                                   cont(                   2.    );
-        Gate       .setGatePosition    ( OTKGATE.GatePosition      .OPEN );
-        Intake     .setIntakeMotorPower(                           -0.5  );
-                                   cont(                   4.    );
-        Drive.Run(Head0, Side0, Turn0, rIMU.getYawRadians() ); cont(Time0);
-        Drive.Run(Head1, Side1, Turn1, rIMU.getYawRadians() ); cont(Time1);
-        Drive.Run(Head2, Side2, Turn2, rIMU.getYawRadians() ); cont(Time2);
-        Drive.Run(Head3, Side3, Turn3, rIMU.getYawRadians() ); cont(Time3);
+        Flywheel   .setFlywheelState   ( OTKFLYWHEEL.FlywheelState .MIN    );
+                                   cont(                   2.      );
+        Gate       .setGatePosition    ( OTKGATE.GatePosition      .OPENED );
+        Intake     .setIntakeMotorPower(                           -0.5    );
+                                   cont(                   4.      );
+        Drive.Run(Head0, Side0, Turn0, rIMU.getYawRadians() ); cont(Time0  );
+        Drive.Run(Head1, Side1, Turn1, rIMU.getYawRadians() ); cont(Time1  );
+        Drive.Run(Head2, Side2, Turn2, rIMU.getYawRadians() ); cont(Time2  );
+        Drive.Run(Head3, Side3, Turn3, rIMU.getYawRadians() ); cont(Time3  );
         
     }
     private   void cont ( double seconds                                 ) {
