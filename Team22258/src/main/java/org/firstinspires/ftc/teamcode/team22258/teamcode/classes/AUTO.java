@@ -27,8 +27,8 @@ package org.firstinspires.ftc.teamcode.team22258.teamcode.classes;
 abstract public class AUTO extends OPMODECORE {
   //Autonomous Code
   
-  // Alliance Definition
-    protected boolean isRedAlliance;
+  // Extra Definitions
+    public static double firedThreshold = 3190;
     
   // Path Definitions
     private Follower follower;
@@ -58,23 +58,35 @@ abstract public class AUTO extends OPMODECORE {
         super.Init();
         
       // Init Commands
-        Command FlywheelMax = ( Command.build()
-          .setExecute(() -> Flywheel.setFlywheelState(OTKFLYWHEEL.FlywheelState .MAX ))
-          .setDone(() -> Flywheel.getFlywheelVelocity() > OTKFLYWHEEL .MAX_RPM )
-          .requiring(Flywheel)
+        Command IntakeOff   = ( Command.build()
+          .requiring       (Intake)
+          .setExecute(() -> { Intake .setIntakeMotorPower (0)    ;} )
+          .setDone(()    -> ( Intake .getIntakeMotorPower () == 0 ) )
         );
-        Command openGate  = instant(() -> Gate.setGatePosition(OTKGATE.GatePosition.OPENED));
-        Command closeGate = instant(() -> Gate.setGatePosition(OTKGATE.GatePosition.CLOSED));
-        Command goPark    = follow  (follower, parkPath() );
-        Command holdPos   = hold    (follower             );
+        Command OpenGate  = instant(() -> Gate.setGatePosition(OTKGATE.GatePosition.OPENED));
+        Command CloseGate = instant(() -> Gate.setGatePosition(OTKGATE.GatePosition.CLOSED));
+        Command FlywheelMax = ( Command.build()
+          .requiring       (Flywheel)
+          .setExecute(() -> Flywheel.setFlywheelState(OTKFLYWHEEL.FlywheelState .MAX ))
+          .setDone(()    -> Flywheel.getFlywheelVelocity() > OTKFLYWHEEL .MAX_RPM )
+        );
+        Command FireBall    = ( Command.build()
+          .requiring       (Intake, Flywheel)
+          .setExecute(() -> Intake.setIntakeMotorPower( 1 ))
+          .setDone(()    -> Flywheel.getFlywheelVelocity() < firedThreshold)
+          .then(IntakeOff)
+          .with(CloseGate)
+        );
+        Command GoPark      = follow  (follower, parkPath() );
+        Command HoldPos     = hold    (follower             );
+        
+        Command RunFiring   = repeat( FlywheelMax.then(FireBall), 4 );
         
       // Init Composition
-        Command sequence = sequential( // Set Flywheel to Max, wait 200ms, then open the Gate.
-          FlywheelMax,
-          openGate,
-          closeGate,
-          goPark,
-          holdPos
+        sequence = sequential( // Fire, Park, then Hold.
+          RunFiring,
+          GoPark,
+          HoldPos
         );
         
       // Init Follower

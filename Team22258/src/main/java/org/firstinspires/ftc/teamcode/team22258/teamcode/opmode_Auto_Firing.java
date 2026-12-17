@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.team22258.teamcode.classes.OTKFLYWHEEL;
 import org.firstinspires.ftc.teamcode.team22258.teamcode.classes.OTKGATE;
 import org.firstinspires.ftc.teamcode.team22258.teamcode.classes.OPMODECORE;
 
-@Autonomous(name = "Opmode (Auto_Firing)")
+@Autonomous(name = "Opmode (Auto, Firing)")
 @Configurable
 public class opmode_Auto_Firing extends OPMODECORE {
   // Robot-Controlled Opmode
