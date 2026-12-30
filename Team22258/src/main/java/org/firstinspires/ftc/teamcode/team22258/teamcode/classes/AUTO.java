@@ -4,10 +4,12 @@ package org.firstinspires.ftc.teamcode.team22258.teamcode.classes;
   import com.pedropathing.follower.Follower;
   import org.firstinspires.ftc.teamcode.team22258.pedroPathing.Constants;
   
-// Pedro Pathing - Ivy
+// Ivy
   import com.pedropathing.ivy.Command;
   import com.pedropathing.ivy.Scheduler;
   
+  import static com.pedropathing.ivy.Scheduler.schedule;
+  import static com.pedropathing.ivy.Scheduler.execute;
   import static com.pedropathing.ivy.commands.Commands.*;
   import static com.pedropathing.ivy.groups.Groups.*;
   import static com.pedropathing.ivy.pedro.PedroCommands.*;
@@ -58,49 +60,44 @@ abstract public class AUTO extends OPMODECORE {
         super.Init();
         
       // Init Commands
-        Command IntakeOff   = ( Command.build()
-          .requiring       (Intake)
-          .setExecute(() -> { Intake .setIntakeMotorPower (0)    ;} )
-          .setDone(()    -> ( Intake .getIntakeMotorPower () == 0 ) )
+        Command Fire        = ( Flywheel
+          .FlywheelMax
+          .then(Intake .IntakeOn )
+          .then(Gate   .OpenGate )
+          .then(waitUntil(() -> Flywheel
+            .getFlywheelVelocity() < firedThreshold
+          ))
         );
-        Command OpenGate  = instant(() -> Gate.setGatePosition(OTKGATE.GatePosition.OPENED));
-        Command CloseGate = instant(() -> Gate.setGatePosition(OTKGATE.GatePosition.CLOSED));
-        Command FlywheelMax = ( Command.build()
-          .requiring       (Flywheel)
-          .setExecute(() -> Flywheel.setFlywheelState(OTKFLYWHEEL.FlywheelState .MAX ))
-          .setDone(()    -> Flywheel.getFlywheelVelocity() > OTKFLYWHEEL .MAX_RPM )
+        Command FireFour = ( repeat
+          ( Fire,(4) )
+          .then(Intake .IntakeOff )
+          .with(Gate   .CloseGate )
         );
-        Command FireBall    = ( Command.build()
-          .requiring       (Intake, Flywheel)
-          .setExecute(() -> Intake.setIntakeMotorPower( 1 ))
-          .setDone(()    -> Flywheel.getFlywheelVelocity() < firedThreshold)
-          .then(IntakeOff)
-          .with(CloseGate)
+        Command HoldPos  = ( hold
+          (follower)
         );
-        Command GoPark      = follow  (follower, parkPath() );
-        Command HoldPos     = hold    (follower             );
-        
-        Command RunFiring   = repeat( FlywheelMax.then(FireBall), 4 );
+        Command GoPark   = ( follow
+          (follower, parkPath())
+          .then(HoldPos)
+        );
         
       // Init Composition
-        sequence = sequential( // Fire, Park, then Hold.
-          RunFiring,
-          GoPark,
-          HoldPos
+        sequence = ( FireFour
+          .then(GoPark)
         );
         
       // Init Follower
-        follower = Constants.create( hardwareMap );
+        follower = Constants.create( hardwareMap ); assert follower != null;
         follower . setPose         ( startPose   );
         
     }
     protected    void RUN                       (                           ) {
       // Run Code
-        Scheduler.schedule(sequence);
+        schedule(sequence);
       
       //Looped Code
         while (opModeIsActive()) {
-          Scheduler.execute();
+          execute();
           doTelemetry();
         }
         

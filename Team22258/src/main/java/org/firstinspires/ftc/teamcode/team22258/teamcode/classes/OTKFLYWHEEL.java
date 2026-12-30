@@ -1,8 +1,15 @@
 package org.firstinspires.ftc.teamcode.team22258.teamcode.classes;
 
-import com.bylazar.configurables.annotations.Configurable;
-import com.bylazar.telemetry.TelemetryManager;
-
+// Device
+  import com .qualcomm .robotcore     .hardware    .HardwareMap     ;
+  
+// Panels
+  import com .bylazar  .configurables .annotations .Configurable    ;
+  import com .bylazar  .telemetry                  .TelemetryManager;
+  
+// Ivy
+  import        com .pedropathing .ivy .Command                     ;
+  
 @Configurable
 public class OTKFLYWHEEL extends FLYWHEEL {
   // Outtake Flywheel Class
@@ -20,8 +27,23 @@ public class OTKFLYWHEEL extends FLYWHEEL {
       OFF_RPM =    0,
       MIN_RPM = 2750,
       MAX_RPM = 3200;
+    Command FlywheelMax;
     
   // Functions
+    public  void          Init                    ( HardwareMap hardwareMap          ) {
+      // Initialize Outtake Flywheel
+      
+      // Init FLYWHEEL
+        super.Init( hardwareMap );
+      
+      // Init Commands
+        FlywheelMax = ( Command
+          .build()
+          .setExecute(() -> setFlywheelState(OTKFLYWHEEL.FlywheelState .MAX ))
+          .setDone(()    -> getFlywheelVelocity() > OTKFLYWHEEL .MAX_RPM )
+        );
+        
+    }
     public  void          setFlywheelState        ( FlywheelState inputflywheelState ) {
       // Set the Flywheel's State
         switch(flywheelState = inputflywheelState) {

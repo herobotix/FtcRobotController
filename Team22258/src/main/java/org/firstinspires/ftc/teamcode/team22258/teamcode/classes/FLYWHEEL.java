@@ -1,12 +1,14 @@
 package org.firstinspires.ftc.teamcode.team22258.teamcode.classes;
 
-import com.bylazar.configurables.annotations.Configurable;
-import com.bylazar.telemetry.TelemetryManager;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.PIDFCoefficients;
-
+// Device
+  import com .qualcomm .robotcore     .hardware    .HardwareMap     ;
+  import com .qualcomm .robotcore     .hardware    .DcMotorEx       ;
+  import com .qualcomm .robotcore     .hardware    .PIDFCoefficients;
+  
+// Panels
+  import com .bylazar  .configurables .annotations .Configurable    ;
+  import com .bylazar  .telemetry                  .TelemetryManager;
+  
 @Configurable
 public class FLYWHEEL {
   // Flywheel Class
@@ -39,16 +41,16 @@ public class FLYWHEEL {
         FlywheelMotor = hardwareMap.get( DcMotorEx .class,"FlywheelMotor");
         
       // Set Motor Behaviors
-        FlywheelMotor.setDirection         ( DcMotor.Direction         .FORWARD                );
-        FlywheelMotor.setZeroPowerBehavior ( DcMotor.ZeroPowerBehavior .FLOAT                  );
-        FlywheelMotor.setMode              ( DcMotor.RunMode           .STOP_AND_RESET_ENCODER );
+        FlywheelMotor.setDirection         ( DcMotorEx.Direction         .FORWARD                );
+        FlywheelMotor.setZeroPowerBehavior ( DcMotorEx.ZeroPowerBehavior .FLOAT                  );
+        FlywheelMotor.setMode              ( DcMotorEx.RunMode           .STOP_AND_RESET_ENCODER );
         
       // flywheel PIDF Coefficients
         PIDFCoefficients flywheelPIDF = new PIDFCoefficients(
           FlywheelPIDF.P.value, FlywheelPIDF.I.value, FlywheelPIDF.D.value, FlywheelPIDF.F.value
         );
-        FlywheelMotor.setPIDFCoefficients  ( DcMotor.RunMode   .RUN_USING_ENCODER, flywheelPIDF );
-        FlywheelMotor.setMode              ( DcMotor.RunMode   .RUN_USING_ENCODER               );
+        FlywheelMotor.setPIDFCoefficients  ( DcMotorEx.RunMode   .RUN_USING_ENCODER, flywheelPIDF );
+        FlywheelMotor.setMode              ( DcMotorEx.RunMode   .RUN_USING_ENCODER               );
         FlywheelMotor.setVelocity(0);
         
     }

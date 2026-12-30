@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.team22258.teamcode.classes;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+// Opmode
+  import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 // Panels
   import com.bylazar.configurables.annotations.Configurable;

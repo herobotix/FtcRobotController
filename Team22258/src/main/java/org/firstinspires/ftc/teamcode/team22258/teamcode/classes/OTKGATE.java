@@ -1,10 +1,17 @@
 package org.firstinspires.ftc.teamcode.team22258.teamcode.classes;
 
-import com.bylazar.configurables.annotations.Configurable;
-import com.bylazar.telemetry.TelemetryManager;
-import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.Servo;
-
+// Device
+  import com .qualcomm .robotcore     .hardware    .HardwareMap     ;
+  import com .qualcomm .robotcore     .hardware    .Servo           ;
+  
+// Panels
+  import com .bylazar  .configurables .annotations .Configurable    ;
+  import com .bylazar  .telemetry                  .TelemetryManager;
+  
+// Ivy
+  import        com .pedropathing .ivy .Command                     ;
+  import static com .pedropathing .ivy .commands .Commands .instant ;
+  
 @Configurable
 public class OTKGATE {
   // Intake/Outtake Class
@@ -16,12 +23,16 @@ public class OTKGATE {
       CLOSED
     }
     GatePosition gatePosition = GatePosition .CLOSED;
+    Command OpenGate, CloseGate;
     
   // Functions
     public void         Init            ( HardwareMap hardwareMap             ) {
       // Initialize Gate Servo
         GateServo = hardwareMap.get( Servo .class,"GateServo");
-        
+      
+      // Init Commands
+        OpenGate  = instant(() -> setGatePosition(OTKGATE.GatePosition.OPENED));
+        CloseGate = instant(() -> setGatePosition(OTKGATE.GatePosition.CLOSED));
     }
     public void         setGatePosition ( GatePosition inputtedState          ) {
       // Set the State of the Outtake Gate
